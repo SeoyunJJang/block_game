@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="UTF-8">
+  <title>대학의숲</title>
+  <link rel="stylesheet" href="blockgame.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="blockgame.js"></script>
+</head>
+<body>
+  <img id="next_stage" src="stage/next_stage.png">
+  <div id="overlay"></div>
+  <div id="game_area">
+    <div id="start"><img id="start_button" src="button/main_button.png"/></div>
+    <div id="intro">
+      <div id="intro-textbox">
+        <p>나 박공돌, 3수끝에 22세의 나이로 건국대학교 컴퓨터공학부에 합격했다. 했지만...현실은 공부, 공부, 공부!!! 이 많은 책들을 다 읽고 정말 열심히 멋진 개발자가 되어야지! 코코오!, 샘숭!, 눼이버가 나를 기다린다~!
+        </p>
+      </div>
+      <img id="explain_button" src="button/explain_button.png">
+      <img id="intro-button" src="button/skip_button.png"/>
+    </div>
+    <div id="explain">
+      <img id="explain_x_button" src="button/x_button.png">
+    </div>
+    <div id="story"><img id="story_buttonSetting" src="button/setting_button.png" onclick="goTo('setting')">
+      <img id="story_buttonStart" src="button/start_button.png" onclick="goTo('stage_select')"></div>
+
+    <div id="setting">
+      <img src="button/x_button.png" id="setting_x_button">
+      <img src="setting/classes.png" id="setting_classes">
+      <div id="setting_balls">
+      <label>
+      <input type="radio" name="ball" value="c" checked>
+      <img src="setting/c.png" class="ball">
+    </label>
+    <label>
+      <input type="radio" name="ball" value="cpp">
+      <img src="setting/cpp.png" class="ball">
+    </label>
+    <label>
+      <input type="radio" name="ball" value="java">
+      <img src="setting/java.png" class="ball">
+    </label>
+    <label>
+      <input type="radio" name="ball" value="js">
+      <img src="setting/js.png" class="ball">
+    </label>
+    <label>
+      <input type="radio" name="ball" value="python">
+      <img src="setting/python.png" class="ball">
+    </label>
+    <label>
+      <input type="radio" name="ball" value="script">
+      <img src="setting/script.png" class="ball">
+    </label></div>
+    <img src="setting/music.png" id="setting_musics">
+    <div id="setting_music">
+      <label>
+      <input type="radio" name="music" value="1" checked>
+      <img src="setting/music1.png" class="music">
+    </label>
+    <label>
+      <input type="radio" name="music" value="2">
+      <img src="setting/music2.png" class="music">
+    </label>
+    <label>
+      <input type="radio" name="music" value="3">
+      <img src="setting/music3.png" class="music">
+    </label>
+    </div>
+  </div>
+    <div id="stage_select">
+      <img id="img_warning" src="stage/warning.png">
+      <label>
+      <input type="radio" name="stage" value="stage1">
+      <img src="button/stage1_button.png" class="stage" id="stage1_button">
+    </label>
+    <label>
+      <input type="radio" name="stage" value="stage2">
+      <img src="button/stage2_button.png" class="stage" id="stage2_button">
+    </label>
+    <label>
+      <input type="radio" name="stage" value="stage3">
+      <img src="button/stage3_button.png" class="stage" id="stage3_button">
+    </label>
+    <label>
+      <input type="radio" name="stage" value="stage4">
+      <img src="button/stage4_button.png" class="stage" id="stage4_button">
+    </label>
+    </div>
+    <div id="stage1">
+      <div class="stage_up">
+      <div id="stage1_heart" class="heart"></div>
+      <div id="stage1_score" class="score"></div>
+      <div id="stage1_items" class="item"></div>
+      </div>
+      <canvas id="stage1_canvas" class="canvas"></canvas>
+  </div>
+    <div id="stage2">
+      <div class="stage_up">
+      <div id="stage2_heart" class="heart"></div>
+      <div id="stage2_score" class="score"></div>
+      <div id="stage2_items" class="item"></div>
+      </div>
+       <canvas id="stage2_canvas" class="canvas"></canvas>
+    </div>
+    <div id="stage3">
+      <div class="stage_up">
+      <div id="stage3_heart" class="heart"></div>
+      <div id="stage3_score" class="score"></div>
+      <div id="stage3_items" class="item"></div>
+      </div>
+       <canvas id="stage3_canvas" class="canvas"></canvas>
+    </div>
+    <div id="stage4">
+      <div class="stage_up">
+      <div id="stage4_heart" class="heart"></div>
+      <div id="stage4_score" class="score"></div>
+      <div id="stage4_items" class="item"></div>
+      </div>
+       <canvas id="stage4_canvas" class="canvas"></canvas>
+    </div>
+    <div id="ed1">
+        <div id="ed1-textbox">
+          <p>
+            4년간의 고생끝에 낙이 온다고 했나.. 
+            하지만 나를 기다리는건 코코오, 샘숭, 눼이버가 아닌 교수님의 팥차였다… 
+            대학의 졸업은 끝이 아니라 대학원의 시작이라는걸 왜 나는 몰랐던가…
+            다음 날 팥차가 캠퍼스를 지나고 있었다.
+            교수: “연구 재밌지 않니??(두근두근)”
+          </p>
+      </div>
+      <img id="jpark-button1" src="button/jpark_button1.png">
+    </div>
+    <div id="ed2">
+      <div id="ed2-textbox">
+        <p>
+          후훗.. 역시 열심히 한 보람이 있나… 대기업이 날 찾는다니!!! 코코오, 샘숭, 눼~이버 부럽지않다~! 
+          나는 『 취 뽀 왕  』!!ㅎㅎ
+          “축하드립니다. 입사확정 입니다.”
+          와 코코오, 샘숭, 눼이버다…
+          그런데 왜, 밤 12시에 사무실 불이 아직 켜져 있는 걸까?
+        </p>
+      </div>
+      <img id="jpark-button2" src="button/jpark_button2.png">
+    </div>
+    <div id="ed3">
+      <div id="ed3-textbox">
+          <p>
+            뭐… 공부를 열심히 안했으니,, 대가겠지.. 여긴 그냥 스펙 쌓는것 뿐! 언젠간 대기업에 취업하고 말거야!! 라고 말했던것도 벌써 n년차인가.. 결국은 현실에 순응해 적응하기 시작했다. 
+            입사 첫날, 팀장:
+            “여기선 백엔드 프론트 가리지 말고 다 해야해요~~”
+            “공돌씨~ 커피 좀 타와봐!”
+            사수? 그런거없다.
+            문서? 그런거 남겨준 사람없다.
+            인수인계? 지난달에 권고사직당한 과장님께 들어만 봤다.
+            하지만 그 속에서 나는 진짜 실력을 키우고 있었다.
+            매일 새로운 기술을 지피티와 공부하며 드디어 나는 stackoverflow의 힘으로 성장중인 것이다.
+          </p>
+      </div>
+      <img id="jpark-button3" src="button/jpark_button3.png">
+    </div>
+    <div id="ed4">
+      <div id="ed4-textbox">
+          <p>
+            대학교를 어찌저찌 넘어왔으나 사회는 만만치 않았다… 
+            자소서 nn번째 수정본을 읽으며 오늘도 카페로 출근?을 한다. 면접의 질문에 깊은 트라우마가 생겼다. 알고리즘은 잠깐 하다 접었고 포트폴리오는 미완성… 눈만뜨면 잽코리아, 오랑인, 투티드.. “이력서가 마감되었습니다.”
+            또 다른 공고를 본다. “경력 2년 이상 신입 모집”
+            친구는 이미 취업했고 sns에 사원증을 올리며 신세한탄을 한다. 
+            하지만 나는 포기하지 않는다. 언젠가는 나도 이 벽을 깨부수리라!!!!!
+            >>지금은 취준생, 다음은『 취 뽀 왕  』!!!
+          </p>
+      </div>
+      <img id="jpark-button4" src="button/jpark_button4.png">
+    </div>
+    <div id="fail"><img id="fail_button" src="button/jpark_button4.png">
+    </div>
+  </div>
+</body>
+</html>

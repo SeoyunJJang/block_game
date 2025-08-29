@@ -1,0 +1,463 @@
+/*폰트*/
+@font-face {
+     font-family: 'DungGeunMo';
+     src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+     font-weight: normal;
+     font-style: normal;
+}
+
+body {
+  font-family: 'DungGeunMo';
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+#game_area {
+  width: 1000px;
+  height: 600px;
+  background: green;
+  border: 1px solid black;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);  /* 정확히 화면 중앙에 위치 */
+}
+#start {
+  background-image: url("background/main1.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+}
+#start_button{
+  position: absolute;
+  top: 380px;
+  left: 50%;
+  transform: translate(-50%, 0);  /* 정확히 화면 중앙에 위치 */
+  height: 100px;
+}
+#intro {
+  background-image: url("background/intro.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+#intro > #intro-textbox > p {
+  color: lightgreen;
+  font-weight: bold;
+  font-size: 20px;
+  line-height: 50px;
+}
+
+#intro > #intro-button {
+  position: absolute;
+  bottom: 10px;
+  right: 50px;
+  width: 80px;
+  height: 80px;
+}
+
+#intro > #intro-textbox {
+  position: absolute;
+  top: 120px;
+  left: 400px;
+  width: 450px;
+  height: 400px;
+}
+#story {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  background-image: url("background/main2.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+}
+#story_buttonSetting,
+#story_buttonStart{
+  height: 85px;
+  margin-top: 150px;
+}
+#story_buttonSetting,
+#story_buttonStart,
+#start_button,
+#intro-button,
+#setting_x_button,
+#jpark-button1,
+#jpark-button2,
+#jpark-button3,
+#jpark-button4,
+.ball,
+.stage,
+#fail_button,
+#explain_x_button,
+#explain_button,
+.music:hover{
+  cursor: pointer;
+}
+#setting {
+  background-image: url("background/settings.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+  display: flex
+}
+#setting_balls{
+  position: absolute;
+  top: 170px;
+  left: 50%;
+  transform: translate(-50%, 0);  /* 정확히 화면 중앙에 위치 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#setting_music{
+  position: absolute;
+  top: 400px;
+  left: 50%;
+  transform: translate(-50%, 0);  /* 정확히 화면 중앙에 위치 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.ball{
+  height: 110px;
+  width: 110px;
+  margin: 40px 20PX;
+}
+.music{
+  height: 90px;
+  margin: 30px 20PX;
+}
+#setting #setting_balls input[type="radio"]:checked + img, .ball:hover {
+  height: 130px;
+  width: 130px;
+  margin: 20px;
+}
+#setting #setting_music input[type="radio"]:checked + img, .music:hover {
+  height: 100px;
+  margin: 20PX;
+}
+input[type=radio]{
+  display: none;
+}
+.stage{
+  height: 70px;
+  margin: 15px;
+}
+#setting_x_button{
+  height: 70px;
+  width: 70px;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+#setting_musics{
+  top: 350px;
+  left: 20px;
+  position: absolute;
+  height: 50px;
+}
+#setting_classes{
+  top: 130px;
+  left: 20px;
+  position: absolute;
+  height: 50px;
+}
+#stage_select{
+  background-image: url("background/stage_select.png");
+  background-repeat: no-repeat;     
+  background-size: cover;          
+  background-position: center;     
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#img_warning{
+  display: none;
+  position: absolute;
+  width: 100%; height: 100%;
+  z-index: 999;
+}
+#stage1 {
+  display: flex;
+  flex-direction: column;
+  background-image: url("background/stage1.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+}
+
+#stage2 {
+  display: flex;
+  flex-direction: column;
+  background-image: url("background/stage2.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+}
+
+#stage3 {
+  display: flex;
+  flex-direction: column;
+  background-image: url("background/stage3.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+}
+
+#stage4 {
+  display: flex;
+  flex-direction: column;
+  background-image: url("background/stage4.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+}
+
+.stage_up {
+  height: 75px;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;  
+  align-items: center;
+  padding-left: 20px;          
+  gap: 10px;                    
+}
+
+.heart {
+  width: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;  
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  margin-left: 10px; 
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 5px;  
+  margin-left: 15px; 
+}
+
+.canvas{
+  flex: 1; /* 나머지 공간을 채우게 */
+}
+
+#ed1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("background/end1.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+}
+#ed2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("background/end2.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+}
+
+#ed3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("background/end3.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+}
+
+#ed4 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("background/end4.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+}
+
+#fail_button{
+  position: absolute;
+  height: 75px;
+  top: 420px;
+  left: 50%;
+  transform: translate(-50%, 0);  /* 정확히 화면 중앙에 위치 */
+}
+
+#ed1>#ed1-textbox,
+#ed2>#ed2-textbox{
+  position: absolute;
+  top: 130px;
+  left: 400px;
+  width: 450px;
+  height: 400px;
+}
+#ed1>#ed1-textbox{
+  top: 120px;
+  left: 200px;
+  font-size: 18px;
+}
+
+#ed1 > #ed1-textbox > p,
+#ed2 > #ed2-textbox > p {
+  color: black;
+  font: 'DungGeunMo';
+  font-size: 20px;
+  line-height: 50px;
+}
+.ed-style1{
+  font: normal 20px 'DungGeunMo';
+  line-height: 2.0 !important;
+}
+.ed-style2{
+  font: normal 20px 'DungGeunMo';
+  line-height: 2.0 !important;
+  margin-top: 50px;
+}
+
+#ed1>#jpark-button1,
+#ed2>#jpark-button2{
+  display: none;
+  position: absolute;
+  height: 75px;
+  bottom: 20px;
+}
+
+#ed3>#ed3-textbox,
+#ed4>#ed4-textbox{
+  position: absolute;
+}
+#ed3>#ed3-textbox{
+  top: 80px;
+  left: 360px;
+  width: 400px;
+  font-size: 20px;
+}
+#ed4>#ed4-textbox{
+  top: 180px;
+  left: 420px;
+  width: 470px;
+}
+
+#ed
+#ed3 > #ed3-textbox > p,
+#ed4 > #ed4-textbox > p {
+  color: white;
+  line-height: 30px;
+}
+.ed-style3{
+  font: normal 20px 'DungGeunMo';
+}
+
+.ed-style4{
+  font: normal 17px 'DungGeunMo';
+}
+
+#ed3>#jpark-button3,
+#ed4>#jpark-button4{
+  display: none;
+  position: absolute;
+  height: 75px;
+  bottom: 20px;
+}
+
+#fail {
+  display: flex;
+  background-image: url("background/fail.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+}
+
+#next_stage{
+  position: fixed; 
+  top: 50%; left: 50%; 
+  transform: translate(-50%, -50%);
+  width: 800px; 
+  display: none; 
+  z-index: 9999;
+}
+
+#overlay{
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7); 
+  z-index: 9998; 
+  display: none;
+}
+
+#intro > #explain_button {
+  width: 80px;
+  height: 80px;
+  position: absolute;
+  bottom: 100px;
+  right: 50px;
+}
+
+#explain {
+  background-image: url("background/explain.png");
+  background-repeat: no-repeat;     /* 반복 없음 */
+  background-size: cover;           /* 화면 꽉 채우기 */
+  background-position: center;      /* 가운데 정렬 */
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+#explain > #explain_x_button {
+  width: 70px;
+  height: 70px;
+  position: absolute;
+  top: 20px;
+  right: 10px;
+}
